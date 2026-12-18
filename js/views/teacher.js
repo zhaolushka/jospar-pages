@@ -57,15 +57,12 @@ DDC.teacher = (function () {
 
   function ktp(el, head) {
     head('');
-    if (tk.step === 1) el.innerHTML = wiz() + `<div class="grid g21">
+    if (tk.step === 1) el.innerHTML = wiz() + `<div class="grid">
       <div class="card"><label class="drop" id="kdrop" for="kfile"><input type="file" id="kfile" accept=".docx"><div class="ic">${U.icon('upload', 28)}</div>
         <h2>Перетащите годовой КТП / ҚТЖ (.docx)</h2><span class="mut">или нажмите, чтобы выбрать файл · русская и казахская форма по приказу №130</span>
         <span class="small mut">Файл обрабатывается прямо в браузере и никуда не отправляется</span></label>
         ${tk.msg ? `<div class="note bad" style="margin-top:12px">${U.esc(tk.msg)}</div>` : ''}</div>
-      <div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row">${U.icon('doc', 22)}<h2>Пример для показа</h2></div>
-        <p class="small" style="color:var(--ink2)">Настоящая форма ҚТЖ: математика, 5 сынып, 2026–2027. 4 тоқсан, БЖБ и ТЖБ, 4 урока «қайталау» в конце года. Учебник Алдамуратова («Атамұра»).</p>
-        <button class="btn pri" id="useDemo" type="button">Открыть пример</button>
-        <div style="display:flex;gap:10px;align-items:center;margin-top:auto">${U.mascot(44)}<p class="small mut">Без вашего решения платформа ничего не меняет.</p></div></div></div>`;
+      </div>`;
     if (tk.step === 2) renderCheck(el);
     if (tk.step === 3) renderPropose(el);
     if (tk.step === 4) renderDone(el);
@@ -184,7 +181,7 @@ DDC.teacher = (function () {
       ['dragover', 'dragenter'].forEach(x => d.addEventListener(x, e => { e.preventDefault(); d.classList.add('over'); }));
       ['dragleave', 'drop'].forEach(x => d.addEventListener(x, e => { e.preventDefault(); d.classList.remove('over'); }));
       d.addEventListener('drop', e => e.dataTransfer.files[0] && open(e.dataTransfer.files[0], e.dataTransfer.files[0].name));
-      $('useDemo').addEventListener('click', () => open(DDC.ktpIO.demoBuffer(), DDC.DEMO_KTP.name));
+      if ($('useDemo')) $('useDemo').addEventListener('click', () => open(DDC.ktpIO.demoBuffer(), DDC.DEMO_KTP.name));
     }
     el.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => quarterModal(b.dataset.q)));
     if (tk.step === 2) {
